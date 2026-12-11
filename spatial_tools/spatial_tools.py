@@ -1340,7 +1340,7 @@ class SpatialTools:
             barcodes_pos = [barcodes_pos]
 
         for i in barcodes_pos:
-            obsm = pd.read_csv(i, '\t', names=['barcode', '__x', '__y'])
+            obsm = pd.read_csv(i, sep='\t', names=['barcode', '__x', '__y'])
             point_size = self._auto_cal_radius(obsm)
             level = str(obsm['barcode'][0]).split('_')[0]
             container_dict[level] = {'obsm': obsm, 'point_size': point_size}
@@ -1857,7 +1857,7 @@ class SpatialTools:
             return plot_data
 
 
-if __name__ == '__main__':
+def main():
     desc = """
     Version: Version v2
     Contact: zhangjm <zhangjm@biomarker.com.cn>
@@ -1947,3 +1947,7 @@ if __name__ == '__main__':
         para_dict=input_args.para_dict)
 
     logging.info('done!')
+
+
+if __name__ == '__main__':
+    main()

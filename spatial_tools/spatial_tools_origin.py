@@ -681,7 +681,7 @@ class SpatialTools:
             self._low_pic = None
             self._low_contain = False
 
-        self.obsm = pd.read_csv(barcodes_pos, '\t', names=['barcode', '__x', '__y'])
+        self.obsm = pd.read_csv(barcodes_pos, sep='\t', names=['barcode', '__x', '__y'])
 
         self.point_size = self._auto_cal_radius(self.obsm)
         self.scalar = self._cal_zoom_rate(self._pic.shape[0], self._pic.shape[1])

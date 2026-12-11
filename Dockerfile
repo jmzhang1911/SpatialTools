@@ -1,10 +1,14 @@
-FROM continuumio/anaconda3:2022.10
+FROM python:3.11-slim
 
-LABEL maintainer="Jingmin Zhang <jmzhang1911@gmail.com>" app="SpatialToolsVision"
+COPY --from=ghcr.io/astral-sh/uv:0.11.13 /uv /usr/local/bin/uv
+ENV UV_PYTHON_DOWNLOADS=never UV_LINK_MODE=copy
 
-RUN conda create -n spatial_tools python=3.9.12 && \
-    conda install gcc -c conda-forge && \
-    conda activate spatial_tools && \
-    pip install SpatialTools -i https://pypi.tuna.tsinghua.edu.cn/simple some-package
+WORKDIR /app
+COPY pyproject.toml uv.lock .python-version README.md ./
+RUN uv sync --locked --no-install-project
 
+COPY spatial_tools/ spatial_tools/
+RUN uv sync --locked --no-editable
 
+EXPOSE 5070
+CMD ["uv", "run", "--no-sync", "spatialtools-app", "--host", "0.0.0.0", "--port", "5070"]

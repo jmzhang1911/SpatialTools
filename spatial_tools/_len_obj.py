@@ -56,7 +56,7 @@ class LenObjet:
             barcodes_pos = [barcodes_pos]
 
         for i in barcodes_pos:
-            obsm = pd.read_csv(i, '\t', names=['barcode', '__x', '__y'])
+            obsm = pd.read_csv(i, sep='\t', names=['barcode', '__x', '__y'])
             point_size = self._auto_cal_radius(obsm)
             level = str(obsm['barcode'][0]).split('_')[0]
             container_dict[level] = {'obsm': obsm, 'point_size': point_size}
