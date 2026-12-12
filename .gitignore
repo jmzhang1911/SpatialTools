@@ -1,11 +1,16 @@
-/spatial_tools/data_set/
-/spatial_tools/cache
+/src/spatial_tools/cache/
 __cache__
-vignettes
-/spatial_tools/test.ipynb
+/vignettes/data_set/
+/vignettes/subdata/
+.ipynb_checkpoints/
+.DS_Store
+/.idea/
 test/3.len
 *.len
 *.png
+!/vignettes/l7_data/tissue.png
+!/vignettes/l7_data/tissue_lowres.png
+!/docs/*.png
 
 # Python environment, bytecode, and build outputs
 __pycache__/

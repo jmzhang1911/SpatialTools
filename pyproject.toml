@@ -9,9 +9,8 @@ dependencies = [
     "anndata>=0.8",
     "dash>=2.6,<3",
     "dash-bootstrap-components>=1.2,<2",
-    "dash-uploader==0.7.0a2",
+    "flask>=2.2",
     "igraph>=0.10.1",
-    "jsonpickle>=3",
     "jupyter-dash>=0.4.2",
     "leidenalg>=0.9",
     "loompy>=3",
@@ -29,9 +28,8 @@ dependencies = [
 ]
 
 [project.scripts]
-run_spatial_tools = "spatial_tools.spatial_tools:main"
-spatialtools-app = "spatial_tools.run_app:main"
-"run_app.py" = "spatial_tools.run_app:main"
+run_spatial_tools = "spatial_tools.cli:main"
+spatialtools-app = "spatial_tools.cli:web_main"
 
 [dependency-groups]
 deployment = ["gunicorn>=20.1"]
@@ -42,14 +40,12 @@ build-backend = "uv_build"
 
 [tool.uv.build-backend]
 module-name = "spatial_tools"
-module-root = ""
 source-exclude = [
     ".DS_Store",
     ".ipynb_checkpoints",
-    "/spatial_tools/cache",
-    "/spatial_tools/data_set",
-    "/spatial_tools/demo_data",
-    "/spatial_tools/images",
+    "/src/spatial_tools/cache",
+    "/src/spatial_tools/data_set",
+    "/src/spatial_tools/demo_data",
     "*.ipynb",
     "*.png",
     "*.xmind",

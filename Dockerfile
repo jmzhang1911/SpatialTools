@@ -7,7 +7,7 @@ WORKDIR /app
 COPY pyproject.toml uv.lock .python-version README.md ./
 RUN uv sync --locked --no-install-project
 
-COPY spatial_tools/ spatial_tools/
+COPY src/ src/
 RUN uv sync --locked --no-editable
 
 EXPOSE 5070
